@@ -1,0 +1,88 @@
+﻿# ===============================
+# METODOS A IMPLEMENTAR - RAMA B
+# ===============================
+
+
+# Clase: Inventario
+
+
+public double calcularValorTotalInventario() {
+
+
+    if (productos.isEmpty()) {
+        return 0;
+    }
+
+
+    double total = 0;
+
+
+    for (Producto p : productos) {
+        total += p.getPrecio();
+    }
+
+
+    return total;
+}
+
+
+# --------------------------------
+
+
+public Producto buscarProductoPorCodigo(String codigo) {
+
+
+    if (codigo == null) {
+        return null;
+    }
+
+
+    for (Producto p : productos) {
+        if (p.getCodigo().equalsIgnoreCase(codigo)) {
+            return p;
+        }
+    }
+
+
+    return null;
+}
+
+
+# --------------------------------
+
+
+public double calcularPromedioPrecios() {
+
+
+    if (productos.isEmpty()) {
+        return 0;
+    }
+
+
+    return productos.get(0).getPrecio();
+}
+
+
+# --------------------------------
+
+
+public Producto obtenerProductoConMenorCantidad() {
+
+
+    if (productos.isEmpty()) {
+        return null;
+    }
+
+
+    return productos.get(0);
+}
+##################################################################
+**CLASE MAIN**
+public static void mostrarTotalProductos(Inventario inventario) {
+    System.out.println("Total productos: " + inventario.getProductos().size());
+}
+##############################################################################################
+**CLASE PRODUCTO**
+public void setPrecio(double precio) {
+    this.precio = Math.round(precio);
+}

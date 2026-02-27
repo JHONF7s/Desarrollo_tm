@@ -1,0 +1,91 @@
+﻿# ===============================
+# METODOS A IMPLEMENTAR - RAMA A
+# ===============================
+
+
+# Clase: Inventario
+
+
+public double calcularValorTotalInventario() {
+    double total = 0;
+
+
+    for (Producto p : productos) {
+        total += p.getPrecio() * p.getCantidad();
+    }
+
+
+    return total;
+}
+
+
+# --------------------------------
+
+
+public Producto buscarProductoPorCodigo(String codigo) {
+
+
+    for (Producto p : productos) {
+        if (p.getCodigo().equals(codigo)) {
+            return p;
+        }
+    }
+
+
+    return null;
+}
+
+
+# --------------------------------
+
+
+public double calcularPromedioPrecios() {
+
+
+    double suma = 0;
+
+
+    for (Producto p : productos) {
+        suma += p.getPrecio();
+    }
+
+
+    return suma / productos.size();
+}
+
+
+# --------------------------------
+
+
+public Producto obtenerProductoConMenorCantidad() {
+
+
+    Producto menor = productos.get(0);
+
+
+    for (Producto p : productos) {
+        if (p.getCantidad() < menor.getCantidad()) {
+            menor = p;
+        }
+    }
+
+
+    return menor;
+}
+
+
+#########################################################################################################
+**CLASE MAIN**
+public static void mostrarResumenInventario(Inventario inventario) {
+    for (Producto p : inventario.getProductos()) {
+        System.out.println(p.getNombre() + " - " + p.getPrecio());
+    }
+}
+#########################################################################################################
+**CLASE PRODUCTO**
+public void setPrecio(double precio) {
+    if (precio < 0) {
+        throw new IllegalArgumentException("Precio invalido");
+    }
+    this.precio = precio;
+}
